@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Pedido de prueba</title>
+<style>body{font:16px/1.5 system-ui;max-width:34rem;margin:3rem auto;padding:0 1rem}label{display:block;margin:1rem 0}input{display:block;font:inherit;padding:.4rem;width:100%;box-sizing:border-box}button{font:inherit;padding:.5rem 1rem}</style>
+</head>
+<body>
+<main>
+<h1>Pedido de prueba</h1>
+<p>Página de prueba: no se vende nada y no se guarda ningún dato.</p>
+<p>Precio por unidad: $ 1.200</p>
+<form id="pedido">
+<label>Producto <input name="producto" required></label>
+<label>Cantidad <input type="number" name="cantidad" min="1" required></label>
+<button type="submit">Enviar pedido</button>
+</form>
+</main>
+<script>
+document.getElementById('pedido').addEventListener('submit', (e) => {
+  e.preventDefault()
+  const d = new FormData(e.target)
+  const p = document.createElement('p')
+  p.setAttribute('role', 'status')
+  p.textContent = `Pedido recibido: ${d.get('cantidad')} x ${d.get('producto')}. Número de pedido: P-${String(Date.now()).slice(-6)}`
+  e.target.replaceWith(p)
+})
+</script>
+</body>
+</html>
